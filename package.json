@@ -107,7 +107,9 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "package": "vsce package"
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "publish:ovsx": "npx ovsx publish"
   },
   "devDependencies": {
     "@types/node": "^20.11.30",
