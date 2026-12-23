@@ -1,0 +1,11 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.vsix
+*.vsix.tmp
+
+# 编辑器与系统文件
+.vscode-test/
+.DS_Store
+Thumbs.db
+*.log

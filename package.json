@@ -1,0 +1,118 @@
+{
+  "name": "search-dispatch",
+  "displayName": "Search Dispatch",
+  "description": "跨 VS Code 系编辑器的全局搜索插件：支持区分大小写、全字匹配、正则表达式开关，提供侧边栏搜索面板、搜索编辑器、搜索收藏与默认选项配置。",
+  "version": "0.2.0",
+  "publisher": "search-dispatch",
+  "license": "MIT",
+  "author": {
+    "name": "Search Dispatch Contributors"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sunchen777/Search-Dispatch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sunchen777/Search-Dispatch/issues"
+  },
+  "homepage": "https://github.com/sunchen777/Search-Dispatch#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "search",
+    "find in files",
+    "search editor",
+    "preset"
+  ],
+  "icon": "resources/icon.png",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "searchDispatch.search",
+        "title": "Search from Input",
+        "category": "Search Dispatch",
+        "icon": "$(search)"
+      },
+      {
+        "command": "searchDispatch.searchPreset",
+        "title": "Search from Preset",
+        "category": "Search Dispatch"
+      },
+      {
+        "command": "searchDispatch.openSettings",
+        "title": "Open Settings Panel",
+        "category": "Search Dispatch"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "searchDispatch",
+          "title": "Search Dispatch",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "searchDispatch": [
+        {
+          "type": "webview",
+          "id": "searchDispatch.settings",
+          "name": "设置与收藏",
+          "contextualTitle": "Search Dispatch"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Search Dispatch",
+      "properties": {
+        "searchDispatch.defaultCaseSensitive": {
+          "type": "boolean",
+          "default": false,
+          "description": "默认开启「区分大小写」。"
+        },
+        "searchDispatch.defaultWholeWord": {
+          "type": "boolean",
+          "default": false,
+          "description": "默认开启「全字匹配」。"
+        },
+        "searchDispatch.defaultRegex": {
+          "type": "boolean",
+          "default": false,
+          "description": "默认开启「使用正则表达式」。"
+        },
+        "searchDispatch.openInEditor": {
+          "type": "boolean",
+          "default": false,
+          "description": "搜索完成后自动执行「在编辑器中打开」（搜索编辑器）。"
+        },
+        "searchDispatch.triggerSearch": {
+          "type": "boolean",
+          "default": true,
+          "description": "触发搜索时立即执行查询，而不是只把关键字填入搜索框。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.4.5"
+  }
+}
